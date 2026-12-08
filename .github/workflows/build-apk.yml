@@ -18,13 +18,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Setup Gradle 8.5
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.5'
+      - name: Siapkan Android SDK Bawaan Server
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME" -name "sdkmanager" 2>/dev/null | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Buat Struktur Aplikasi Android Offline & Tanam index.html
         run: |
@@ -153,7 +151,10 @@ jobs:
           EOF
 
       - name: Compile menjadi APK
-        run: gradle assembleDebug
+        run: |
+          curl -sL https://services.gradle.org/distributions/gradle-8.5-bin.zip -o gradle.zip
+          unzip -q gradle.zip
+          ./gradle-8.5/bin/gradle assembleDebug
 
       - name: Upload File APK Siap Instal
         uses: actions/upload-artifact@v4
