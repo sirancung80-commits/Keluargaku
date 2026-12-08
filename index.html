@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalender Puasa Weton & Primbon Keluarga</title>
+  <title>Kalender Puasa Weton & Kitab Primbon Keluarga</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -21,8 +21,9 @@
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
       --purple: #c084fc;
-      --purple-soft: rgba(192, 132, 252, 0.12);
+      --purple-soft: rgba(192, 132, 252, 0.13);
       --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
     }
 
     * {
@@ -35,12 +36,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 48px;
+      line-height: 1.55;
+      padding-bottom: 56px;
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -60,9 +61,9 @@
       position: absolute;
       top: -40px;
       right: -40px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(234, 179, 8, 0.18), transparent 70%);
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.2), transparent 70%);
       pointer-events: none;
     }
 
@@ -83,7 +84,7 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-top: 2px;
     }
 
@@ -108,7 +109,7 @@
     /* Alert Banner Hari Ini & Besok */
     .status-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 10px;
       margin-top: 16px;
     }
@@ -121,21 +122,13 @@
       font-size: 0.85rem;
     }
 
-    .status-box.puasa {
-      border-left: 4px solid var(--emerald);
-    }
-
-    .status-box.besok {
-      border-left: 4px solid var(--sky);
-    }
-
-    .status-box.naas {
-      border-left: 4px solid var(--rose);
-    }
+    .status-box.puasa { border-left: 4px solid var(--emerald); }
+    .status-box.besok { border-left: 4px solid var(--sky); }
+    .status-box.naas { border-left: 4px solid var(--rose); }
 
     .status-title {
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 4px;
@@ -157,9 +150,9 @@
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -198,6 +191,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -206,14 +200,12 @@
       border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn:hover {
-      background: #283548;
-    }
+    .btn:hover { background: #283548; }
 
     .btn-gold {
       background: var(--gold-soft);
@@ -221,14 +213,20 @@
       color: #fde047;
     }
 
+    .btn-purple {
+      background: var(--purple-soft);
+      border-color: rgba(192, 132, 252, 0.4);
+      color: #e9d5ff;
+    }
+
     .month-label {
       font-weight: 700;
       font-size: 1rem;
-      min-width: 145px;
+      min-width: 140px;
       text-align: center;
     }
 
-    select, input[type="text"] {
+    select, input[type="text"], input[type="date"] {
       background: #0f172a;
       color: var(--text);
       border: 1px solid var(--border);
@@ -282,9 +280,7 @@
       padding: 10px 0;
     }
 
-    .weekdays div:first-child {
-      color: var(--rose);
-    }
+    .weekdays div:first-child { color: var(--rose); }
 
     .days-grid {
       display: grid;
@@ -303,28 +299,11 @@
       justify-content: space-between;
     }
 
-    .day-cell:nth-child(7n) {
-      border-right: none;
-    }
-
-    .day-cell:hover {
-      background: var(--card-hover);
-    }
-
-    .day-cell.empty {
-      background: rgba(11, 15, 23, 0.45);
-      cursor: default;
-    }
-
-    .day-cell.today {
-      background: rgba(234, 179, 8, 0.08);
-      box-shadow: inset 0 0 0 1.5px var(--gold);
-    }
-
-    .day-cell.selected {
-      background: rgba(56, 189, 248, 0.12);
-      box-shadow: inset 0 0 0 1.5px var(--sky);
-    }
+    .day-cell:nth-child(7n) { border-right: none; }
+    .day-cell:hover { background: var(--card-hover); }
+    .day-cell.empty { background: rgba(11, 15, 23, 0.45); cursor: default; }
+    .day-cell.today { background: rgba(234, 179, 8, 0.08); box-shadow: inset 0 0 0 1.5px var(--gold); }
+    .day-cell.selected { background: rgba(56, 189, 248, 0.12); box-shadow: inset 0 0 0 1.5px var(--sky); }
 
     .day-head {
       display: flex;
@@ -333,20 +312,9 @@
       gap: 2px;
     }
 
-    .day-num {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .day-cell.sunday .day-num {
-      color: var(--rose);
-    }
-
-    .pasaran-tag {
-      font-size: 0.67rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .day-num { font-weight: 700; font-size: 0.9rem; }
+    .day-cell.sunday .day-num { color: var(--rose); }
+    .pasaran-tag { font-size: 0.67rem; color: var(--muted); font-weight: 500; }
 
     .cell-badges {
       display: flex;
@@ -442,17 +410,8 @@
       gap: 8px;
     }
 
-    .member-name {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .member-alias {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .member-name { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+    .member-alias { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     .weton-chip {
       background: var(--gold-soft);
@@ -542,24 +501,33 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      margin-top: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
       font-size: 0.86rem;
     }
 
     .guide-box h3 {
       color: var(--gold);
-      font-size: 0.98rem;
-      margin-bottom: 8px;
+      font-size: 1.04rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .guide-box ul {
+    .guide-box h4 {
+      color: #e9d5ff;
+      font-size: 0.9rem;
+      margin: 12px 0 6px;
+    }
+
+    .guide-box ul, .guide-box ol {
       padding-left: 18px;
-      color: var(--muted);
+      color: #cbd5e1;
     }
 
     .guide-box li {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .arabic-niat {
@@ -572,25 +540,134 @@
       color: #fef08a;
     }
 
+    /* Kitab Secret Calculators & Cards */
+    .secret-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .secret-pill {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secret-pill.active {
+      background: var(--purple-soft);
+      color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.5);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .calc-field select, .calc-field input {
+      width: 100%;
+    }
+
+    .result-panel {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .res-good { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .res-warn { background: var(--amber-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .res-bad { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+
+    .apit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .apit-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+    }
+
+    .rule-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .rule-title {
+      color: #fde047;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #162033;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     @media (max-width: 640px) {
-      .day-cell {
-        min-height: 76px;
-        padding: 4px;
-      }
-      .day-num {
-        font-size: 0.8rem;
-      }
-      .pasaran-tag {
-        font-size: 0.6rem;
-      }
-      .badge {
-        font-size: 0.58rem;
-        padding: 1px 4px;
-      }
-      .month-label {
-        min-width: 115px;
-        font-size: 0.9rem;
-      }
+      .day-cell { min-height: 76px; padding: 4px; }
+      .day-num { font-size: 0.8rem; }
+      .pasaran-tag { font-size: 0.6rem; }
+      .badge { font-size: 0.58rem; padding: 1px 4px; }
+      .month-label { min-width: 115px; font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -599,8 +676,8 @@
     <header>
       <div class="header-top">
         <div>
-          <h1>🌙 Kalender Puasa Weton & Naas Keluarga</h1>
-          <p class="subtitle">Siklus Selapanan (35 Hari), Watak Primbon, Kelebihan, Kekurangan & Pantangan</p>
+          <h1>🌙 Kalender Puasa Weton & Kitab Primbon Keluarga</h1>
+          <p class="subtitle">Siklus Selapanan (35 Hari), Pantangan Weton, Apit Weton & Rahasia Kitab Adammakna</p>
         </div>
         <div class="today-pill" id="todayHeader">
           Memuat kalender...
@@ -613,7 +690,8 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('kalender', this)">📅 Kalender Weton & Naas</button>
       <button class="tab-btn" onclick="switchTab('keluarga', this)">👨‍👩‍👧‍👦 Watak & Pantangan (10)</button>
-      <button class="tab-btn" onclick="switchTab('jadwal', this)">🔔 Jadwal 35 Hari & Niat Puasa</button>
+      <button class="tab-btn" onclick="switchTab('jadwal', this)">🔔 Jadwal 35 Hari & Niat</button>
+      <button class="tab-btn" onclick="switchTab('rahasia', this)">📜 Rahasia Kitab & Hitungan</button>
     </div>
 
     <!-- TAB 1: KALENDER -->
@@ -672,17 +750,217 @@
       </div>
       <div class="timeline-list" id="upcomingList"></div>
 
-      <div class="guide-box">
+      <div class="guide-box" style="margin-top: 16px;">
         <h3>📿 Tata Cara & Niat Puasa Weton</h3>
         <ul>
-          <li><strong>Waktu Pelaksanaan:</strong> Puasa weton dilaksanakan 1 hari penuh pada hari kelahiran (<em>selapan</em> sekali, setiap 35 hari), dimulai sejak terbit fajar (Subuh) hingga terbenam matahari (Maghrib), atau dimulai sejak malam weton (ba'da Maghrib) bagi yang mengamalkan puasa sesuai tradisi keluarga.</li>
-          <li><strong>Niat Puasa Weton (Bahasa Jawa / Indonesia):</strong>
+          <li><strong>Waktu Pelaksanaan:</strong> Puasa weton dilaksanakan 1 hari penuh pada hari kelahiran (<em>selapan</em> sekali, setiap 35 hari), dimulai sejak terbit fajar (Subuh) hingga terbenam matahari (Maghrib), atau dimulai sejak malam weton (ba'da Maghrib) sesuai tradisi keluarga.</li>
+          <li><strong>Niat Puasa Weton (Kejawen / Islam Jawa):</strong>
             <div class="arabic-niat">
               "Niat ingsun puasa weton ing dina iki (sebut hari & pasaran) kanggo nyuceni jiwa raga, nyuwun keselamatan, lan ridho Gusti Allah Ta'ala."
             </div>
           </li>
-          <li><strong>Sikap di Hari Naas (<em>Was Telu & Was Gede</em>):</strong> Hari naas bukan untuk ditakuti secara berlebihan, melainkan pengingat untuk <strong>menahan emosi, menghindari perjalanan jauh berisiko, tidak mengambil keputusan besar yang tergesa-gesa</strong>, serta memperbanyak sedekah dan doa.</li>
+          <li><strong>Sikap di Hari Naas (<em>Was Telu, Was Lima, Was Pitu & Was Gede</em>):</strong> Hari naas bukan untuk ditakuti secara berlebihan, melainkan pengingat untuk <strong>menahan emosi, menghindari perjalanan jauh berisiko, tidak mengambil keputusan besar yang tergesa-gesa</strong>, serta memperbanyak sedekah dan doa.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: RAHASIA KITAB WETON & HITUNGAN -->
+    <section id="tab-rahasia" class="tab-panel">
+      <div class="secret-nav">
+        <button class="secret-pill active" onclick="scrollSecret('sec-jodoh', this)">💞 Hitungan Jodoh Rahasia</button>
+        <button class="secret-pill" onclick="scrollSecret('sec-rezeki', this)">🧭 Rezeki & Naga Dina</button>
+        <button class="secret-pill" onclick="scrollSecret('sec-apit', this)">🔥 Rahasia Puasa Apit Weton</button>
+        <button class="secret-pill" onclick="scrollSecret('sec-batin', this)">👁️ Misteri Mata Batin</button>
+        <button class="secret-pill" onclick="scrollSecret('sec-hitungan', this)">📐 Hitungan Rahasia Lain</button>
+        <button class="secret-pill" onclick="scrollSecret('sec-peraturan', this)">📜 Peraturan Kitab Adammakna</button>
+      </div>
+
+      <!-- 1. KALKULATOR JODOH RAHASIA (BETALJEMUR ADAMMAKNA) -->
+      <div class="guide-box" id="sec-jodoh">
+        <h3>💞 Kalkulator Hitungan Jodoh Rahasia (Betaljemur Adammakna)</h3>
+        <p style="color: var(--muted); margin-bottom: 12px;">
+          Menggabungkan Neptu kedua pihak lalu dibagi <strong>8</strong> (siklus rumah tangga utama), dibagi <strong>7</strong> (watak rezeki & kemuliaan), dan dibagi <strong>5</strong> (sandang pangan).
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Pihak Pertama (Pilih Keluarga / Custom)</label>
+            <select id="jodohA" onchange="calcJodoh()"></select>
+          </div>
+          <div class="calc-field">
+            <label>Weton Pihak Kedua (Pasangan)</label>
+            <select id="jodohB" onchange="calcJodoh()"></select>
+          </div>
+        </div>
+
+        <div class="result-panel" id="jodohResult"></div>
+      </div>
+
+      <!-- 2. KALKULATOR HARI BAIK, REZEKI & NAGA DINA -->
+      <div class="guide-box" id="sec-rezeki">
+        <h3>🧭 Hitungan Rezeki, Usaha & Arah Naga Dina</h3>
+        <p style="color: var(--muted); margin-bottom: 12px;">
+          Dalam kitab primbon, sebelum memulai usaha, menagih janji, melamar kerja, atau pindah rumah, neptu orang digabung dengan neptu hari tujuan (dibagi 5: <em>Sri, Lungguh, Gedhong, Lara, Pati</em>) serta menghindari arah kepala <strong>Naga Dina</strong>.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Pilih Anggota Keluarga</label>
+            <select id="rezekiMember" onchange="calcRezeki()"></select>
+          </div>
+          <div class="calc-field">
+            <label>Pilih Tanggal Tujuan</label>
+            <input type="date" id="rezekiDate" onchange="calcRezeki()" />
+          </div>
+        </div>
+
+        <div class="result-panel" id="rezekiResult"></div>
+      </div>
+
+      <!-- 3. RAHASIA PUASA APIT WETON -->
+      <div class="guide-box" id="sec-apit">
+        <h3>🔥 Rahasia Puasa Apit Weton (Tirakat 3 Hari Berturut-Turut)</h3>
+        <p style="color: #cbd5e1; margin-bottom: 10px;">
+          Dalam tradisi Kejawen tingkat lanjut, <strong>Puasa Apit Weton</strong> (puasa mengapit hari lahir: <strong>H-1 sebelum weton, Hari-H weton, dan H+1 sesudah weton</strong> selama 3 hari tanpa putus) disebut memiliki bobot spiritual setara <strong>tirakat 1 tahun penuh</strong>.
+        </p>
+
+        <div class="rule-item">
+          <div class="rule-title">Mengapa Harus 3 Hari Mengapit Weton?</div>
+          <ul style="margin-top: 4px;">
+            <li><strong>Hari ke-1 (H-1 / Pangruwat):</strong> Membersihkan sisa energi negatif, kesialan, dan beban pikiran dari siklus 35 hari sebelumnya.</li>
+            <li><strong>Hari ke-2 (Hari-H Weton / Pancer):</strong> Menyatukan kembali jiwa dengan <em>Sedulur Papat Limo Pancer</em> tepat di titik kelahiran kosmik.</li>
+            <li><strong>Hari ke-3 (H+1 / Pangunci):</strong> Mengunci doa, hajat, dan pagar gaib agar tidak mudah bocor oleh emosi atau iri dengki orang lain.</li>
+          </ul>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-title">Syarat Rahasia Agar Puasa Apit Weton Tidak Batal Secara Batin:</div>
+          <ul style="margin-top: 4px;">
+            <li><strong>Pantang Pamer (Kibir):</strong> Tidak boleh menceritakan kepada orang luar bahwa sedang berpuasa apit weton. Jika dipamerkan, energinya langsung gugur menjadi sekadar lapar dan haus biasa.</li>
+            <li><strong>Malam Weton Wajib Melek (Lek-lekan):</strong> Pada malam inti weton (malam hari ke-2), dianjurkan tidak tidur sebelum tengah malam (minimal lewat pukul 00.00) sambil berdoa atau tafakur.</li>
+            <li><strong>Buka & Sahur Sederhana:</strong> Sangat diutamakan menghindari makanan berdarah/bernyawa (atau minimal mendahulukan air putih dan rasa manis alami sebelum makan berat).</li>
+          </ul>
+        </div>
+
+        <h4>📅 Jadwal Puasa Apit Weton Terdekat (10 Anggota Keluarga):</h4>
+        <div class="apit-grid" id="apitGrid"></div>
+      </div>
+
+      <!-- 4. MISTERI MEMBUKA MATA BATIN -->
+      <div class="guide-box" id="sec-batin">
+        <h3>👁️ Misteri Membuka Mata Batin & Sedulur Papat Limo Pancer</h3>
+        <p style="color: #cbd5e1; margin-bottom: 10px;">
+          Dalam kitab <em>Serat Centhini</em> dan primbon Kejawen, "mata batin" (<em>indera keenam / weruh sakdurunge winarah</em>) bukanlah ilmu sulap, melainkan aktifnya kepekaan <strong>Pancer (Sukma Sejati)</strong> bersama empat saudara gaib yang lahir bersamaan dengan manusia: <strong>Kakang Kawah</strong> (air ketuban), <strong>Adi Ari-ari</strong> (plasenta), <strong>Getih</strong> (darah), dan <strong>Puser</strong> (tali pusar).
+        </p>
+
+        <div class="rule-item">
+          <div class="rule-title">4 Tahapan Membuka Kepekaan Batin Lewat Jalur Weton:</div>
+          <ol style="margin-top: 4px;">
+            <li><strong>Pengenalan Weton & Arah Kiblat Pancer:</strong> Setiap weton punya elemen dasar (Api, Air, Tanah, Angin). Menenangkan diri di malam weton membuat frekuensi batin selaras dengan alam.</li>
+            <li><strong>Menundukkan 4 Nafsu Utama:</strong> Mata batin tertutup oleh kabut <em>Aluamah</em> (serakah/makan berlebih), <em>Amarah</em> (emosi), <em>Supiah</em> (hasrat duniawi), dan <em>Mutmainnah</em> (merasa paling suci). Puasa weton berfungsi melemahkan 3 nafsu pertama.</li>
+            <li><strong>Salam Penyatuan Sedulur Papat (Sebelum Tidur Malam Weton):</strong> Duduk tenang dalam gelap, tarik napas perlahan, lalu kirim doa/salam kepada empat saudara gaib yang menjaga raga agar selalu memberi firasat benar saat ada bahaya.</li>
+            <li><strong>Keheningan Rasa (Suwung):</strong> Firasat batin muncul bukan saat dipaksa melihat penampakan, melainkan lewat ketajaman intuisi, mimpi yang nyata (<em>sasmita</em>), dan ketenangan hati saat orang lain panik.</li>
+          </ol>
+        </div>
+
+        <div class="rule-item" style="border-left: 3px solid var(--rose);">
+          <div class="rule-title" style="color: #fda4af;">⚠️ Pantangan Keras Tirakat Mata Batin:</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Dilarang membuka batin dalam kondisi <strong>dendam, patah hati berat, atau ambisi mencari kesaktian</strong>. Dalam kitab Kejawen, batin yang dibuka saat hati keruh hanya akan menarik bayangan ilusi/jin pengganggu, membuat pikiran linglung, dan sulit membedakan bisikan nafsu dengan petunjuk sejati.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. HITUNGAN RAHASIA LAINNYA -->
+      <div class="guide-box" id="sec-hitungan">
+        <h3>📐 Hitungan-Hitungan Rahasia Lainnya dalam Kitab Primbon</h3>
+
+        <div class="rule-item">
+          <div class="rule-title">1. Siklus Pal Srigati (Titik Balik Nasib Kelipatan 6 Tahun)</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Dalam <em>Betaljemur Adammakna</em>, garis rezeki dan derajat manusia berputar setiap <strong>6 tahun sekali</strong>: usia <strong>6, 12, 18, 24, 30, 36, 42, 48, 54, dan 60 tahun</strong>. Usia <strong>24 menuju 30 tahun</strong> adalah gerbang pendewasaan utama: siapa yang tekun membangun pondasi sebelum usia 30 akan memanen kemapanan di siklus 30–36, sedangkan yang lalai akan merasakan ujian berulang di siklus berikutnya.
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-title">2. Hari Pantangan Besar: Taliwangke & Samparwangke</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Selain hari naas pribadi, seluruh kitab primbon melarang menggelar hajatan besar, akad penting, atau memulai pembangunan pada hari <strong>Taliwangke</strong> (hari terikatnya nasib/rawan putus di tengah jalan) dan <strong>Samparwangke</strong> (hari jatuhnya halangan mendadak), seperti <em>Selasa Kliwon, Rabu Wage, Kamis Legi, Jumat Pahing,</em> dan <em>Sabtu Pon</em> pada wuku tertentu.
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-title">3. Empat Tingkatan Hari Naas (Was) Setiap Weton</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem; margin-bottom: 6px;">
+            Kebanyakan orang hanya tahu 1 hari naas, padahal dalam kitab primbon terdapat <strong>4 tingkatan hari waspada</strong> dari hari lahir:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tingkatan Naas</th>
+                  <th>Rumus Hitungan</th>
+                  <th>Sifat & Pengaruhnya</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Was Telu (Naas Utama)</strong></td>
+                  <td>+3 Hari, +3 Pasaran</td>
+                  <td>Energi fisik & emosi paling lemah; hindari perjalanan jauh dan konflik.</td>
+                </tr>
+                <tr>
+                  <td><strong>Was Lima</strong></td>
+                  <td>+5 Hari, +0 Pasaran</td>
+                  <td>Rawan salah paham, kehilangan barang, atau keputusan keliru.</td>
+                </tr>
+                <tr>
+                  <td><strong>Was Pitu</strong></td>
+                  <td>+0 Hari, +2 Pasaran</td>
+                  <td>Ujian mental dan kesabaran; rawan tersinggung oleh ucapan orang.</td>
+                </tr>
+                <tr>
+                  <td><strong>Was Gede (Naas Besar)</strong></td>
+                  <td>+4 Hari, +1 Pasaran</td>
+                  <td>Hari berat untuk spekulasi besar; perbanyak sedekah dan doa keselamatan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. PERATURAN RAHASIA KITAB ADAMMAKNA -->
+      <div class="guide-box" id="sec-peraturan">
+        <h3>📜 Peraturan & Pamali Rahasia Kitab Betaljemur Adammakna</h3>
+
+        <div class="rule-item">
+          <div class="rule-title">1. Hukum "Sabda Dadi" di Hari Weton Sendiri</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Pada hari weton kelahiran sendiri, ucapan seseorang memiliki daya magnetis tinggi. <strong>Pantang keras menyumpahi diri sendiri, mengeluh miskin, atau mengutuk orang lain di hari weton</strong>, karena ucapan buruk tersebut berbalik menghantam pemilik weton itu sendiri.
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-title">2. Larangan Memotong Kuku & Rambut di Hari Naas & Weton Tertentu</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Dalam aturan adat primbon, memotong kuku atau rambut pada hari <strong>Was Telu / Was Gede</strong> dipercaya membuang sebagian pagar perlindungan diri. Lakukan pada hari baik seperti Senin, Kamis, atau Jumat.
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-title">3. Aturan Ruwatan Kecil: Jenang Abang Putih (Bubur Merah Putih)</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Apabila anggota keluarga sering mengalami kesialan beruntun, mimpi buruk, atau sakit yang tidak kunjung sembuh, kitab primbon menganjurkan membuat <strong>Jenang Abang Putih</strong> pada hari wetonnya sebagai simbol penghormatan kepada asal-usul kehidupan (unsur Ibu/Merah dan unsur Bapak/Putih) lalu dibagikan kepada tetangga terdekat.
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-title">4. Pantangan Menagih & Berutang pada Hari Weton</div>
+          <p style="color: #cbd5e1; font-size: 0.83rem;">
+            Hari weton adalah hari menyucikan diri dan bersedekah, bukan hari memicu pertengkaran harta. Mengeluarkan sedekah meski kecil pada hari weton diyakini membuka pintu rezeki selama 35 hari ke depan.
+          </p>
+        </div>
       </div>
     </section>
   </div>
@@ -698,7 +976,7 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
-    // 2. DATA PRIMBON PER WETON (Termasuk Pantangan & Peringatan Hidup)
+    // 2. DATA PRIMBON PER WETON
     const WETON_TRAITS = {
       'Senin Legi': {
         watak: 'Lakuning Angin (Tenang, ceria, murah hati & mudah bergaul)',
@@ -783,26 +1061,28 @@
       return { dino, pasaran, weton: `${dino} ${pasaran}`, neptu, dinoIdx, pasaranIdx };
     }
 
-    // Hitung Hari Naas (Was Telu: +3 Dino +3 Pasaran, Was Gede: +4 Dino +1 Pasaran)
+    // Hitung 4 Tingkatan Hari Naas (Was Telu, Was Lima, Was Pitu, Was Gede)
     function getHariNaas(dino, pasaran) {
       const dIdx = DINO.indexOf(dino);
       const pIdx = PASARAN.indexOf(pasaran);
       const wasTelu = `${DINO[(dIdx + 3) % 7]} ${PASARAN[(pIdx + 3) % 5]}`;
+      const wasLima = `${DINO[(dIdx + 5) % 7]} ${PASARAN[pIdx]}`;
+      const wasPitu = `${DINO[dIdx]} ${PASARAN[(pIdx + 2) % 5]}`;
       const wasGede = `${DINO[(dIdx + 4) % 7]} ${PASARAN[(pIdx + 1) % 5]}`;
-      return { wasTelu, wasGede };
+      return { wasTelu, wasLima, wasPitu, wasGede };
     }
 
-    // Lengkapi properti setiap anggota keluarga
     FAMILY.forEach(m => {
       m.weton = `${m.dino} ${m.pasaran}`;
       m.neptu = NEPTU_DINO[m.dino] + NEPTU_PASARAN[m.pasaran];
       const naas = getHariNaas(m.dino, m.pasaran);
       m.wasTelu = naas.wasTelu;
+      m.wasLima = naas.wasLima;
+      m.wasPitu = naas.wasPitu;
       m.wasGede = naas.wasGede;
       m.traits = WETON_TRAITS[m.weton];
     });
 
-    // State Kalender
     const now = new Date();
     let viewYear = now.getFullYear();
     let viewMonth = now.getMonth();
@@ -812,7 +1092,6 @@
       return `${d} ${BULAN_ID[m]} ${y}`;
     }
 
-    // Cari jadwal puasa weton berikutnya dari hari ini
     function getNextPuasaDate(targetWeton) {
       for (let i = 0; i <= 35; i++) {
         const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
@@ -828,7 +1107,6 @@
       return null;
     }
 
-    // Render Header & Status Hari Ini / Besok
     function renderTodayStatus() {
       const todayW = getWeton(now.getFullYear(), now.getMonth(), now.getDate());
       const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -859,7 +1137,6 @@
       `;
     }
 
-    // Populate Dropdown Filter
     function initFilter() {
       const sel = document.getElementById('memberFilter');
       FAMILY.forEach(m => {
@@ -870,7 +1147,6 @@
       });
     }
 
-    // Render Kalender Bulanan
     function renderCalendar() {
       document.getElementById('monthLabel').textContent = `${BULAN_ID[viewMonth]} ${viewYear}`;
       const grid = document.getElementById('calendarGrid');
@@ -929,13 +1205,14 @@
       renderDayDetail();
     }
 
-    // Detail Tanggal Terpilih
     function renderDayDetail() {
       const { year, month, day } = selectedDate;
       const w = getWeton(year, month, day);
       const puasaList = FAMILY.filter(m => m.weton === w.weton);
       const naasTeluList = FAMILY.filter(m => m.wasTelu === w.weton);
       const naasGedeList = FAMILY.filter(m => m.wasGede === w.weton);
+      const naasLimaList = FAMILY.filter(m => m.wasLima === w.weton);
+      const naasPituList = FAMILY.filter(m => m.wasPitu === w.weton);
 
       document.getElementById('dayDetailBox').innerHTML = `
         <div class="detail-header">
@@ -955,11 +1232,13 @@
           </div>
 
           <div class="detail-card" style="border-left: 3px solid var(--rose);">
-            <strong style="color: #fb7185; display:block; margin-bottom:4px;">⚠️ Hari Naas (Waspada & Berdoa):</strong>
-            ${(naasTeluList.length || naasGedeList.length)
+            <strong style="color: #fb7185; display:block; margin-bottom:4px;">⚠️ Hari Naas (4 Tingkatan Kitab Primbon):</strong>
+            ${(naasTeluList.length || naasGedeList.length || naasLimaList.length || naasPituList.length)
               ? [
                   ...naasTeluList.map(m => `<div>• <strong>${m.name}</strong> (Naas Utama / Was Telu)</div>`),
-                  ...naasGedeList.map(m => `<div>• <strong>${m.name}</strong> (Naas Besar / Was Gede)</div>`)
+                  ...naasGedeList.map(m => `<div>• <strong>${m.name}</strong> (Naas Besar / Was Gede)</div>`),
+                  ...naasLimaList.map(m => `<div>• <strong>${m.name}</strong> (Was Lima)</div>`),
+                  ...naasPituList.map(m => `<div>• <strong>${m.name}</strong> (Was Pitu)</div>`)
                 ].join('')
               : '<span style="color:var(--muted)">Tidak ada anggota yang masuk hari naas pada tanggal ini.</span>'}
           </div>
@@ -967,7 +1246,6 @@
       `;
     }
 
-    // Render Kartu Profil Keluarga
     function renderFamilyCards() {
       const query = document.getElementById('searchMember').value.toLowerCase();
       const grid = document.getElementById('familyGrid');
@@ -1019,8 +1297,8 @@
                 <span>${m.traits.pantangan}</span>
               </div>
               <div class="trait-item trait-naas">
-                <strong>🚫 Hari Naas (Waspada):</strong>
-                <span>Utama: <b>${m.wasTelu}</b> &bull; Besar: <b>${m.wasGede}</b></span>
+                <strong>🚫 4 Hari Naas (Waspada):</strong>
+                <span>Was Telu: <b>${m.wasTelu}</b> &bull; Was Gede: <b>${m.wasGede}</b> &bull; Was Lima: <b>${m.wasLima}</b> &bull; Was Pitu: <b>${m.wasPitu}</b></span>
               </div>
             </div>
           </div>
@@ -1034,7 +1312,6 @@
       });
     }
 
-    // Render Jadwal 35 Hari ke Depan
     function renderUpcoming() {
       const list = document.getElementById('upcomingList');
       list.innerHTML = '';
@@ -1063,11 +1340,207 @@
       }
     }
 
+    // ==========================================
+    // 4. LOGIKA RAHASIA KITAB & KALKULATOR PRIMBON
+    // ==========================================
+    const JODOH_8 = {
+      1: { name: 'PEGAT', type: 'res-bad', desc: 'Hitungan berat dalam kitab Adammakna. Rawan perselisihan tajam terkait ekonomi, ego, atau campur tangan luar. Solusi adat: tunda hari akad ke hari baik, perbanyak sedekah ruwatan, dan masing-masing harus menekan ego.' },
+      2: { name: 'RATU', type: 'res-good', desc: 'Sangat serasi dan berwibawa. Pasangan ini dihormati lingkungan, rezeki mengalir lancar, dan jarang mengalami kekurangan.' },
+      3: { name: 'JODOH', type: 'res-good', desc: 'Cocok luar dalam. Saling menerima kelebihan dan kekurangan masing-masing, rukun dan harmonis hingga masa tua.' },
+      4: { name: 'TOPO', type: 'res-warn', desc: 'Di awal pernikahan atau merintis hidup sering mengalami ujian ekonomi dan batin, namun setelah melewati masa prihatin akan hidup mapan dan bahagia.' },
+      5: { name: 'TINARI', type: 'res-good', desc: 'Selalu menemukan jalan keluar dalam mencari rezeki. Hidupnya diliputi keberuntungan dan kecukupan.' },
+      6: { name: 'PADU', type: 'res-warn', desc: 'Sering berdebat atau cekcok karena hal-hal sepele sehari-hari, namun ikatannya kuat dan tidak sampai berpisah.' },
+      7: { name: 'SUJANAN', type: 'res-bad', desc: 'Rawan badai rumah tangga akibat rasa cemburu berlebihan, prasangka, atau godaan pihak ketiga. Butuh keterbukaan penuh.' },
+      8: { name: 'PESTHI', type: 'res-good', desc: 'Rumah tangga rukun, tenteram, damai, dan jauh dari masalah besar. Salah satu hitungan terbaik.' }
+    };
+
+    const REZEKI_7 = {
+      1: 'Wasesa Segara (Rezeki seluas lautan, pemaaf & berwibawa)',
+      2: 'Tunggak Semi (Rezeki selalu tumbuh kembali meski baru saja habis)',
+      3: 'Satriya Wibawa (Mendapat kemuliaan, derajat, dan dihormati)',
+      4: 'Sumur Sinaba (Menjadi panutan dan tempat bertanya banyak orang)',
+      5: 'Satriya Wirang (Rawan menanggung malu/ujian jika lalai tirakat)',
+      6: 'Bumi Kapetak (Pekerja keras tahan banting, hati sering prihatin)',
+      7: 'Lebu Katiup Angin (Rezeki cepat masuk tapi cepat habis bila tidak ditabung)'
+    };
+
+    const HASIL_5 = {
+      1: { name: 'SRI', type: 'res-good', desc: 'Murah rezeki, sandang pangan lancar, dan mendapat simpati banyak orang.' },
+      2: { name: 'LUNGGUH', type: 'res-good', desc: 'Mendapat derajat, kepercayaan, posisi terhormat, atau peningkatan karier.' },
+      3: { name: 'GEDHONG', type: 'res-good', desc: 'Kaya harta/aset, sangat bagus untuk memulai usaha, dagang, atau menabung.' },
+      4: { name: 'LARA', type: 'res-warn', desc: 'Kurang baik; rawan kelelahan fisik, sakit, atau beban pikiran berat.' },
+      5: { name: 'PATI', type: 'res-bad', desc: 'Hari pantangan; rawan kebuntuan, kegagalan rencana, atau kerugian.' }
+    };
+
+    const NAGA_DINA = {
+      Minggu: { bahaya: 'Timur', baik: 'Barat atau Selatan' },
+      Senin: { bahaya: 'Selatan', baik: 'Utara atau Barat' },
+      Selasa: { bahaya: 'Barat', baik: 'Timur atau Utara' },
+      Rabu: { bahaya: 'Utara', baik: 'Selatan atau Timur' },
+      Kamis: { bahaya: 'Utara', baik: 'Selatan atau Timur' },
+      Jumat: { bahaya: 'Timur', baik: 'Barat atau Selatan' },
+      Sabtu: { bahaya: 'Selatan', baik: 'Utara atau Barat' }
+    };
+
+    function initSecretCalculators() {
+      const selA = document.getElementById('jodohA');
+      const selB = document.getElementById('jodohB');
+      const selR = document.getElementById('rezekiMember');
+
+      // Isi Anggota Keluarga di Jodoh A & Rezeki Member
+      FAMILY.forEach(m => {
+        const optA = document.createElement('option');
+        optA.value = `${m.dino}|${m.pasaran}|${m.name}`;
+        optA.textContent = `${m.name} (${m.weton} - Neptu ${m.neptu})`;
+        selA.appendChild(optA);
+
+        const optR = document.createElement('option');
+        optR.value = m.id;
+        optR.textContent = `${m.name} (${m.weton} - Neptu ${m.neptu})`;
+        selR.appendChild(optR);
+      });
+
+      // Isi 35 Kombinasi Weton di Jodoh B (dan juga sebagai opsi tambahan di Jodoh A)
+      DINO.forEach(d => {
+        PASARAN.forEach(p => {
+          const neptu = NEPTU_DINO[d] + NEPTU_PASARAN[p];
+          const optB = document.createElement('option');
+          optB.value = `${d}|${p}|Weton ${d} ${p}`;
+          optB.textContent = `${d} ${p} (Neptu ${neptu})`;
+          if (d === 'Minggu' && p === 'Pon') optB.selected = true;
+          selB.appendChild(optB);
+        });
+      });
+
+      // Set default tanggal hari ini pada kalkulator rezeki
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('rezekiDate').value = `${yyyy}-${mm}-${dd}`;
+
+      calcJodoh();
+      calcRezeki();
+      renderApitWeton();
+    }
+
+    function calcJodoh() {
+      const [d1, p1, name1] = document.getElementById('jodohA').value.split('|');
+      const [d2, p2, name2] = document.getElementById('jodohB').value.split('|');
+
+      const n1 = NEPTU_DINO[d1] + NEPTU_PASARAN[p1];
+      const n2 = NEPTU_DINO[d2] + NEPTU_PASARAN[p2];
+      const total = n1 + n2;
+
+      const mod8 = total % 8 === 0 ? 8 : total % 8;
+      const mod7 = total % 7 === 0 ? 7 : total % 7;
+      const mod5 = total % 5 === 0 ? 5 : total % 5;
+
+      const h8 = JODOH_8[mod8];
+      const h7 = REZEKI_7[mod7];
+      const h5 = HASIL_5[mod5];
+
+      document.getElementById('jodohResult').innerHTML = `
+        <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">
+          <strong>${name1}</strong> (${d1} ${p1}: ${n1}) + <strong>${d2} ${p2}</strong> (${n2}) = <strong>Total Neptu ${total}</strong>
+        </div>
+        <div class="result-badge ${h8.type}">Hasil Utama (÷ 8): ${h8.name} (Sisa ${mod8})</div>
+        <p style="font-size: 0.84rem; color: #e2e8f0; margin-bottom: 8px;">${h8.desc}</p>
+        <div style="font-size: 0.81rem; color: #cbd5e1; border-top: 1px solid var(--border); padding-top: 8px;">
+          <div>• <strong>Watak Rezeki Pasangan (÷ 7):</strong> ${h7}</div>
+          <div style="margin-top: 4px;">• <strong>Sandang Pangan (÷ 5):</strong> <strong>${h5.name}</strong> — ${h5.desc}</div>
+        </div>
+      `;
+    }
+
+    function calcRezeki() {
+      const memberId = Number(document.getElementById('rezekiMember').value);
+      const m = FAMILY.find(x => x.id === memberId);
+      const dateStr = document.getElementById('rezekiDate').value;
+      if (!dateStr || !m) return;
+
+      const [y, mo, d] = dateStr.split('-').map(Number);
+      const targetW = getWeton(y, mo - 1, d);
+      const total = m.neptu + targetW.neptu;
+      const mod5 = total % 5 === 0 ? 5 : total % 5;
+      const h5 = HASIL_5[mod5];
+      const naga = NAGA_DINA[targetW.dino];
+
+      const isNaas = [m.wasTelu, m.wasGede, m.wasLima, m.wasPitu].includes(targetW.weton);
+
+      document.getElementById('rezekiResult').innerHTML = `
+        <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">
+          ${m.name} (${m.weton}: ${m.neptu}) + Tanggal ${formatIndoDate(y, mo - 1, d)} (${targetW.weton}: ${targetW.neptu}) = <strong>Neptu ${total}</strong>
+        </div>
+        <div class="result-badge ${isNaas ? 'res-bad' : h5.type}">
+          ${isNaas ? '⚠️ PERINGATAN: HARI NAAS PRIBADI (' + targetW.weton + ')' : 'Hitungan Hari (÷ 5): ' + h5.name}
+        </div>
+        <p style="font-size: 0.84rem; color: #e2e8f0; margin-bottom: 8px;">
+          ${isNaas
+            ? 'Tanggal ini bertepatan dengan hari naas pribadi. Sebaiknya tunda perjalanan jauh berisiko, pembukaan usaha baru, atau keputusan besar.'
+            : h5.desc}
+        </p>
+        <div style="font-size: 0.81rem; color: #cbd5e1; border-top: 1px solid var(--border); padding-top: 8px;">
+          <div>🧭 <strong>Arah Naga Dina (${targetW.dino}):</strong> Jangan menantang ke arah <strong style="color:#fda4af;">${naga.bahaya}</strong>. Ambil arah <strong style="color:#6ee7b7;">${naga.baik}</strong> untuk melancarkan urusan.</div>
+        </div>
+      `;
+    }
+
+    function renderApitWeton() {
+      const grid = document.getElementById('apitGrid');
+      grid.innerHTML = '';
+
+      FAMILY.forEach(m => {
+        let foundOffset = 0;
+        for (let i = -1; i <= 35; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          const w = getWeton(d.getFullYear(), d.getMonth(), d.getDate());
+          if (w.weton === m.weton) {
+            foundOffset = i;
+            break;
+          }
+        }
+
+        const dPrev = new Date(now.getFullYear(), now.getMonth(), now.getDate() + foundOffset - 1);
+        const dMain = new Date(now.getFullYear(), now.getMonth(), now.getDate() + foundOffset);
+        const dNext = new Date(now.getFullYear(), now.getMonth(), now.getDate() + foundOffset + 1);
+
+        const wPrev = getWeton(dPrev.getFullYear(), dPrev.getMonth(), dPrev.getDate());
+        const wNext = getWeton(dNext.getFullYear(), dNext.getMonth(), dNext.getDate());
+
+        const statusTag = foundOffset <= 1
+          ? '<span style="color:#34d399; font-weight:700;">🔥 SEDANG / MULAI BERLANGSUNG</span>'
+          : `<span style="color:var(--gold); font-weight:700;">Mulai ${foundOffset - 1} hari lagi</span>`;
+
+        const card = document.createElement('div');
+        card.className = 'apit-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:4px;">
+            <strong style="color:var(--text);">${m.name}</strong>
+            <span style="font-size:0.72rem; color:#e9d5ff;">${m.weton}</span>
+          </div>
+          <div style="font-size:0.76rem; margin-bottom:6px;">${statusTag}</div>
+          <div style="color:#cbd5e1; font-size:0.78rem; line-height:1.45;">
+            1. <strong>${formatIndoDate(dPrev.getFullYear(), dPrev.getMonth(), dPrev.getDate())}</strong> (${wPrev.weton})<br/>
+            2. <strong>${formatIndoDate(dMain.getFullYear(), dMain.getMonth(), dMain.getDate())}</strong> (${m.weton} - Inti)<br/>
+            3. <strong>${formatIndoDate(dNext.getFullYear(), dNext.getMonth(), dNext.getDate())}</strong> (${wNext.weton})
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function scrollSecret(id, btn) {
+      document.querySelectorAll('.secret-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     // Fitur Salin Pengingat WhatsApp
     function copySingleReminder(id) {
       const m = FAMILY.find(x => x.id === id);
       const nextF = getNextPuasaDate(m.weton);
-      const text = `🌙 *Pengingat Puasa Weton*\nNama: *${m.name}*\nWeton: *${m.weton}* (Neptu ${m.neptu})\nJadwal Puasa Berikutnya: *${nextF.label}* (${nextF.daysLeft === 0 ? 'Hari Ini' : nextF.daysLeft + ' hari lagi'})\nPantangan Weton: _${m.traits.pantangan}_\nHari Naas (Waspada): *${m.wasTelu}* & *${m.wasGede}*`;
+      const text = `🌙 *Pengingat Puasa Weton*\nNama: *${m.name}*\nWeton: *${m.weton}* (Neptu ${m.neptu})\nJadwal Puasa Berikutnya: *${nextF.label}* (${nextF.daysLeft === 0 ? 'Hari Ini' : nextF.daysLeft + ' hari lagi'})\nPantangan Weton: _${m.traits.pantangan}_\n4 Hari Naas (Waspada): *${m.wasTelu}*, *${m.wasGede}*, *${m.wasLima}*, *${m.wasPitu}*`;
       navigator.clipboard.writeText(text);
       alert(`Pengingat puasa weton untuk ${m.name} berhasil disalin!`);
     }
@@ -1125,6 +1598,7 @@
     renderCalendar();
     renderFamilyCards();
     renderUpcoming();
+    initSecretCalculators();
   </script>
 </body>
 </html>
