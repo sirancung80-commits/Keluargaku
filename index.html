@@ -20,6 +20,8 @@
       --rose-soft: rgba(244, 63, 94, 0.15);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.12);
       --sky: #38bdf8;
     }
 
@@ -483,7 +485,7 @@
       font-size: 0.83rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .trait-item strong {
@@ -494,6 +496,14 @@
 
     .trait-plus strong { color: #34d399; }
     .trait-minus strong { color: #fbbf24; }
+    .trait-pantangan {
+      background: var(--purple-soft);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .trait-pantangan strong { color: #e9d5ff; }
+    .trait-pantangan span { color: #f3e8ff; }
     .trait-naas strong { color: #fb7185; }
 
     .next-fast-bar {
@@ -590,7 +600,7 @@
       <div class="header-top">
         <div>
           <h1>🌙 Kalender Puasa Weton & Naas Keluarga</h1>
-          <p class="subtitle">Siklus Selapanan (35 Hari), Watak Primbon, Kelebihan, Kekurangan & Hari Waspada</p>
+          <p class="subtitle">Siklus Selapanan (35 Hari), Watak Primbon, Kelebihan, Kekurangan & Pantangan</p>
         </div>
         <div class="today-pill" id="todayHeader">
           Memuat kalender...
@@ -602,7 +612,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('kalender', this)">📅 Kalender Weton & Naas</button>
-      <button class="tab-btn" onclick="switchTab('keluarga', this)">👨‍👩‍👧‍👦 Kelebihan & Kekurangan (9)</button>
+      <button class="tab-btn" onclick="switchTab('keluarga', this)">👨‍👩‍👧‍👦 Watak & Pantangan (10)</button>
       <button class="tab-btn" onclick="switchTab('jadwal', this)">🔔 Jadwal 35 Hari & Niat Puasa</button>
     </div>
 
@@ -618,7 +628,7 @@
 
         <div>
           <select id="memberFilter" onchange="renderCalendar()">
-            <option value="ALL">Semua Anggota Keluarga (9)</option>
+            <option value="ALL">Semua Anggota Keluarga (10)</option>
           </select>
         </div>
       </div>
@@ -648,8 +658,8 @@
     <!-- TAB 2: PROFIL KELUARGA -->
     <section id="tab-keluarga" class="tab-panel">
       <div class="controls">
-        <input type="text" id="searchMember" placeholder="Cari nama atau weton (misal: Sabtu Legi)..." oninput="renderFamilyCards()" style="width: 100%; max-width: 360px;" />
-        <span style="font-size: 0.8rem; color: var(--muted);">Total: 9 Anggota Keluarga</span>
+        <input type="text" id="searchMember" placeholder="Cari nama, weton, atau pantangan (misal: Senin Legi)..." oninput="renderFamilyCards()" style="width: 100%; max-width: 390px;" />
+        <span style="font-size: 0.8rem; color: var(--muted);">Total: 10 Anggota Keluarga</span>
       </div>
       <div class="family-grid" id="familyGrid"></div>
     </section>
@@ -665,7 +675,7 @@
       <div class="guide-box">
         <h3>📿 Tata Cara & Niat Puasa Weton</h3>
         <ul>
-          <li><strong>Waktu Pelaksanaan:</strong> Puasa weton dilaksanakan 1 hari penuh pada hari kelahiran (<em>selapan</em> sekali, setiap 35 hari), dimulai sejak terbit fajar (Subuh) hingga terbenam matahari (Maghrib), atau dimulai sejak malam weton (ba'da Maghrib) bagi yang mengamalkan puasa *ngalong/mutih* sesuai tradisi keluarga.</li>
+          <li><strong>Waktu Pelaksanaan:</strong> Puasa weton dilaksanakan 1 hari penuh pada hari kelahiran (<em>selapan</em> sekali, setiap 35 hari), dimulai sejak terbit fajar (Subuh) hingga terbenam matahari (Maghrib), atau dimulai sejak malam weton (ba'da Maghrib) bagi yang mengamalkan puasa sesuai tradisi keluarga.</li>
           <li><strong>Niat Puasa Weton (Bahasa Jawa / Indonesia):</strong>
             <div class="arabic-niat">
               "Niat ingsun puasa weton ing dina iki (sebut hari & pasaran) kanggo nyuceni jiwa raga, nyuwun keselamatan, lan ridho Gusti Allah Ta'ala."
@@ -688,64 +698,79 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
-    // 2. DATA PRIMBON PER WETON
+    // 2. DATA PRIMBON PER WETON (Termasuk Pantangan & Peringatan Hidup)
     const WETON_TRAITS = {
+      'Senin Legi': {
+        watak: 'Lakuning Angin (Tenang, ceria, murah hati & mudah bergaul)',
+        kelebihan: 'Dermawan, tidak pelit ilmu maupun rezeki, sabar, pemaaf, dan mudah diterima di berbagai kalangan.',
+        kekurangan: 'Mudah terpengaruh lingkungan sekitar, kurang teguh pendirian saat bimbang, dan sering terlalu memikirkan perasaan orang lain.',
+        pantangan: 'Harus sudah mapan dan memiliki pegangan hidup sebelum usia 30 tahun (karena ujian rezeki & tanggung jawab di atas usia 30 jauh lebih berat bila belum punya pondasi), serta pantang menunda-nunda peluang.'
+      },
       'Rabu Pahing': {
         watak: 'Lakuning Banyu (Tenang, menyejukkan, pemaaf & wawasan luas)',
         kelebihan: 'Tidak mudah terpancing amarah, pandai menjaga rahasia, ramah, suka menolong, dan mudah beradaptasi di lingkungan baru.',
-        kekurangan: 'Terkadang kurang disiplin waktu, agak pelupa atau teledor menyimpan barang, dan mudah goyah jika tidak punya pendirian kuat.'
+        kekurangan: 'Terkadang kurang disiplin waktu, agak pelupa atau teledor menyimpan barang, dan mudah goyah jika tidak punya pendirian kuat.',
+        pantangan: 'Pantang menyimpan dendam terpendam, pantang menunda pekerjaan penting hingga menumpuk, dan hindari mengambil keputusan besar saat pikiran sedang kalut atau kurang tidur.'
       },
       'Sabtu Legi': {
         watak: 'Lakuning Rembulan (Menyenangkan, berwibawa & mengayomi)',
         kelebihan: 'Pandai bergaul, supel, berjiwa pemimpin, loyal kepada keluarga, serta memiliki daya tarik dan wibawa alami.',
-        kekurangan: 'Cenderung keras kepala bila keinginannya ditentang, mudah curiga, dan terkadang sulit ditebak jalan pikirannya.'
+        kekurangan: 'Cenderung keras kepala bila keinginannya ditentang, mudah curiga, dan terkadang sulit ditebak jalan pikirannya.',
+        pantangan: 'Pantang bersikap angkuh atau merasa paling benar sendiri, hindari berdebat keras dengan orang tua atau pasangan, serta pantang mengambil jalan pintas yang berisiko tinggi.'
       },
       'Minggu Legi': {
         watak: 'Sumur Sinaba (Cerdas, pendiam & tempat bertanya orang lain)',
         kelebihan: 'Tekun, sabar, punya rasa ingin tahu tinggi, pandai menyembunyikan masalah pribadi, dan sering menjadi tempat curhat keluarga.',
-        kekurangan: 'Bila sudah marah sulit diredam, terkadang terlalu ambisius atau mudah terbawa perasaan (sensitif).'
+        kekurangan: 'Bila sudah marah sulit diredam, terkadang terlalu ambisius atau mudah terbawa perasaan (sensitif).',
+        pantangan: 'Pantang memendam amarah terlalu lama (karena sekali meledak bisa merusak hubungan baik), pantang mudah percaya pada janji manis orang baru, dan hindari begadang berlebihan.'
       },
       'Senin Pon': {
         watak: 'Demang Kandhuruwan (Tegas, mandiri & berprinsip kuat)',
         kelebihan: 'Cerdas, kreatif, tidak mudah didikte orang lain, bertanggung jawab, dan cepat tanggap dalam situasi darurat.',
-        kekurangan: 'Sering terlihat kaku atau terlalu ceplas-ceplos saat berbicara, serta kurang suka menerima kritik secara langsung.'
+        kekurangan: 'Sering terlihat kaku atau terlalu ceplas-ceplos saat berbicara, serta kurang suka menerima kritik secara langsung.',
+        pantangan: 'Pantang berbicara kasar atau memotong pembicaraan saat emosi, pantang meremehkan nasihat keluarga, serta hindari spekulasi keuangan tanpa perhitungan matang.'
       },
       'Kamis Pon': {
         watak: 'Lakuning Srengenge (Cerdas, tekun & bercita-cita tinggi)',
         kelebihan: 'Memiliki tekad baja, pekerja keras, mandiri, berempati tinggi terhadap kesusahan orang lain, dan amanah.',
-        kekurangan: 'Mudah tersinggung jika harga dirinya diremehkan, cenderung memendam kekecewaan sendiri, dan kadang boros.'
+        kekurangan: 'Mudah tersinggung jika harga dirinya diremehkan, cenderung memendam kekecewaan sendiri, dan kadang boros.',
+        pantangan: 'Pantang memamerkan pencapaian atau harta (rawan mengundang iri dengki), pantang berutang di luar kemampuan bayar, dan hindari memaksakan kehendak pada orang terdekat.'
       },
       'Minggu Pon': {
         watak: 'Aras Kembang (Karismatik, aktif & bermental kuat)',
         kelebihan: 'Pekerja keras, tahan banting menghadapi ujian hidup, dermawan, dan memiliki insting yang tajam dalam membaca situasi.',
-        kekurangan: 'Agak sensitif, mudah terpancing emosi bila merasa tidak dihargai, dan terkadang terlalu menuntut kesempurnaan.'
+        kekurangan: 'Agak sensitif, mudah terpancing emosi bila merasa tidak dihargai, dan terkadang terlalu menuntut kesempurnaan.',
+        pantangan: 'Pantang mengambil keputusan saat sedang tersinggung atau sakit hati, pantang menyia-nyiakan kepercayaan orang lain, dan hindari pergaulan yang membawa pengaruh buruk.'
       },
       'Rabu Kliwon': {
         watak: 'Lakuning Srengenge (Menerangi, disiplin & berwibawa)',
         kelebihan: 'Pandai berkomunikasi, punya jiwa kepemimpinan kuat, berempati tinggi, disiplin, dan selalu menepati janji.',
-        kekurangan: 'Mudah tersinggung oleh ucapan orang lain, agak pemilih dalam bergaul, dan terkadang terlalu banyak memikirkan hal kecil.'
+        kekurangan: 'Mudah tersinggung oleh ucapan orang lain, agak pemilih dalam bergaul, dan terkadang terlalu banyak memikirkan hal kecil.',
+        pantangan: 'Pantang mengingkari janji yang sudah terucap, pantang larut dalam kecemasan berlebihan (overthinking), dan hindari konflik terbuka di hari-hari penting.'
       },
       'Selasa Wage': {
         watak: 'Lakuning Bumi & Mantri Sinaroja (Sabar, ikhlas & penurut)',
         kelebihan: 'Sangat sabar, tidak suka mencari masalah, pemaaf, setia, dan selalu berusaha membahagiakan keluarga tanpa pamrih.',
-        kekurangan: 'Kurang percaya diri saat tampil di depan umum, mudah mengalah meski berada di pihak yang benar, dan mudah cemas.'
+        kekurangan: 'Kurang percaya diri saat tampil di depan umum, mudah mengalah meski berada di pihak yang benar, dan mudah cemas.',
+        pantangan: 'Pantang merendahkan diri sendiri atau pasrah saat diperlakukan tidak adil, pantang menunda keberanian untuk maju, dan hindari mengorbankan diri demi orang yang tidak menghargai.'
       }
     };
 
-    // 3. DAFTAR KELUARGA
+    // 3. DAFTAR KELUARGA (10 Anggota)
     const FAMILY = [
-      { id: 1, name: 'Talia Mesti Lestari', alias: '', dino: 'Rabu', pasaran: 'Pahing' },
-      { id: 2, name: 'Dwipa Anggara', alias: 'Dipa Anggara', dino: 'Sabtu', pasaran: 'Legi' },
-      { id: 3, name: 'Muhammad Raditya Nugraha', alias: 'Raditya Nugraha', dino: 'Minggu', pasaran: 'Legi' },
-      { id: 4, name: 'Reval Dwi Putra', alias: 'Reval Purbal (Senen Pon)', dino: 'Senin', pasaran: 'Pon' },
-      { id: 5, name: 'Dian Remi Octavinalis', alias: 'Dian Remi Oktavinalis', dino: 'Sabtu', pasaran: 'Legi' },
-      { id: 6, name: 'Gilang Kharisma', alias: 'Gilang Gumilang', dino: 'Kamis', pasaran: 'Pon' },
-      { id: 7, name: 'Visi Suciati', alias: '', dino: 'Minggu', pasaran: 'Pon' },
-      { id: 8, name: 'Tatang Tarmedi', alias: '', dino: 'Rabu', pasaran: 'Kliwon' },
-      { id: 9, name: 'Sari', alias: '', dino: 'Selasa', pasaran: 'Wage' }
+      { id: 1, name: 'Neo Amir', alias: 'Senen Legi', dino: 'Senin', pasaran: 'Legi' },
+      { id: 2, name: 'Talia Mesti Lestari', alias: '', dino: 'Rabu', pasaran: 'Pahing' },
+      { id: 3, name: 'Dwipa Anggara', alias: 'Dipa Anggara', dino: 'Sabtu', pasaran: 'Legi' },
+      { id: 4, name: 'Muhammad Raditya Nugraha', alias: 'Raditya Nugraha', dino: 'Minggu', pasaran: 'Legi' },
+      { id: 5, name: 'Reval Dwi Putra', alias: 'Reval Purbal (Senen Pon)', dino: 'Senin', pasaran: 'Pon' },
+      { id: 6, name: 'Dian Remi Octavinalis', alias: 'Dian Remi Oktavinalis', dino: 'Sabtu', pasaran: 'Legi' },
+      { id: 7, name: 'Gilang Kharisma', alias: 'Gilang Gumilang', dino: 'Kamis', pasaran: 'Pon' },
+      { id: 8, name: 'Visi Suciati', alias: '', dino: 'Minggu', pasaran: 'Pon' },
+      { id: 9, name: 'Tatang Tarmedi', alias: '', dino: 'Rabu', pasaran: 'Kliwon' },
+      { id: 10, name: 'Sari', alias: '', dino: 'Selasa', pasaran: 'Wage' }
     ];
 
-    // Hitung Weton untuk tanggal tertentu (Anti-bug timezone via Date.UTC)
+    // Hitung Weton untuk tanggal tertentu
     function getWeton(year, monthIndex, day) {
       const utcDate = Date.UTC(year, monthIndex, day);
       const utcEpoch = Date.UTC(1970, 0, 1);
@@ -951,7 +976,8 @@
       const filtered = FAMILY.filter(m =>
         m.name.toLowerCase().includes(query) ||
         m.alias.toLowerCase().includes(query) ||
-        m.weton.toLowerCase().includes(query)
+        m.weton.toLowerCase().includes(query) ||
+        m.traits.pantangan.toLowerCase().includes(query)
       );
 
       filtered.forEach(m => {
@@ -969,7 +995,7 @@
             <div class="member-top">
               <div>
                 <div class="member-name">${m.name}</div>
-                ${m.alias ? `<div class="member-alias">Alias / Penulisan lain: ${m.alias}</div>` : ''}
+                ${m.alias ? `<div class="member-alias">Catatan / Alias: ${m.alias}</div>` : ''}
               </div>
               <span class="weton-chip">${m.weton} (${m.neptu})</span>
             </div>
@@ -985,8 +1011,12 @@
                 <span>${m.traits.kelebihan}</span>
               </div>
               <div class="trait-item trait-minus">
-                <strong>⚠️ Kekurangan / Catatan:</strong>
+                <strong>⚠️ Kekurangan:</strong>
                 <span>${m.traits.kekurangan}</span>
+              </div>
+              <div class="trait-item trait-pantangan">
+                <strong>🛑 Pantangan & Peringatan Primbon:</strong>
+                <span>${m.traits.pantangan}</span>
               </div>
               <div class="trait-item trait-naas">
                 <strong>🚫 Hari Naas (Waspada):</strong>
@@ -1037,7 +1067,7 @@
     function copySingleReminder(id) {
       const m = FAMILY.find(x => x.id === id);
       const nextF = getNextPuasaDate(m.weton);
-      const text = `🌙 *Pengingat Puasa Weton*\nNama: *${m.name}*\nWeton: *${m.weton}* (Neptu ${m.neptu})\nJadwal Puasa Berikutnya: *${nextF.label}* (${nextF.daysLeft === 0 ? 'Hari Ini' : nextF.daysLeft + ' hari lagi'})\nHari Naas (Waspada): *${m.wasTelu}* & *${m.wasGede}*`;
+      const text = `🌙 *Pengingat Puasa Weton*\nNama: *${m.name}*\nWeton: *${m.weton}* (Neptu ${m.neptu})\nJadwal Puasa Berikutnya: *${nextF.label}* (${nextF.daysLeft === 0 ? 'Hari Ini' : nextF.daysLeft + ' hari lagi'})\nPantangan Weton: _${m.traits.pantangan}_\nHari Naas (Waspada): *${m.wasTelu}* & *${m.wasGede}*`;
       navigator.clipboard.writeText(text);
       alert(`Pengingat puasa weton untuk ${m.name} berhasil disalin!`);
     }
