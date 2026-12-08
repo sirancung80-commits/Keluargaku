@@ -671,32 +671,6 @@
       margin-bottom: 4px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-      background: #0f172a;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      background: #162033;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
     @media (max-width: 640px) {
       .day-cell { min-height: 76px; padding: 4px; }
       .day-num { font-size: 0.8rem; }
@@ -712,7 +686,7 @@
       <div class="header-top">
         <div>
           <h1>🌙 Kalender Puasa Weton & Kitab Primbon Keluarga</h1>
-          <p class="subtitle">Siklus Selapanan (35 Hari), Ramalan Nasib 1–5, Jadwal Jam Pasaran & Kitab Adammakna</p>
+          <p class="subtitle">Siklus Selapanan (35 Hari), 7 Angka Peruntungan Weton, Jadwal 5 Pasaran & Kitab Adammakna</p>
         </div>
         <div class="today-pill" id="todayHeader">
           Memuat kalender...
@@ -771,7 +745,7 @@
     <!-- TAB 2: PROFIL KELUARGA -->
     <section id="tab-keluarga" class="tab-panel">
       <div class="controls">
-        <input type="text" id="searchMember" placeholder="Cari nama, weton, kekayaan, atau pantangan..." oninput="renderFamilyCards()" style="width: 100%; max-width: 390px;" />
+        <input type="text" id="searchMember" placeholder="Cari nama, weton, kekayaan, pegat, atau pantangan..." oninput="renderFamilyCards()" style="width: 100%; max-width: 390px;" />
         <span style="font-size: 0.8rem; color: var(--muted);">Total: 10 Anggota Keluarga</span>
       </div>
       <div class="family-grid" id="familyGrid"></div>
@@ -802,8 +776,8 @@
     <!-- TAB 4: RAHASIA KITAB WETON & HITUNGAN -->
     <section id="tab-rahasia" class="tab-panel">
       <div class="secret-nav">
-        <button class="secret-pill active" onclick="scrollSecret('sec-nasib5', this)">🔮 Ramalan Nasib 1–5</button>
-        <button class="secret-pill" onclick="scrollSecret('sec-jampasaran', this)">⏰ Jadwal Jam 5 Pasaran</button>
+        <button class="secret-pill active" onclick="scrollSecret('sec-nasib7', this)">🔮 7 Angka Peruntungan Weton</button>
+        <button class="secret-pill" onclick="scrollSecret('sec-jampasaran', this)">⏰ Jadwal 5 Pasaran</button>
         <button class="secret-pill" onclick="scrollSecret('sec-jodoh', this)">💞 Hitungan Jodoh</button>
         <button class="secret-pill" onclick="scrollSecret('sec-rezeki', this)">🧭 Rezeki & Naga Dina</button>
         <button class="secret-pill" onclick="scrollSecret('sec-apit', this)">🔥 Puasa Apit Weton</button>
@@ -811,42 +785,42 @@
         <button class="secret-pill" onclick="scrollSecret('sec-peraturan', this)">📜 Peraturan Adammakna</button>
       </div>
 
-      <!-- 1. MERAMAL NASIB BERDASARKAN WETON (HITUNGAN 1 - 5 LENGKAP) -->
-      <div class="guide-box" id="sec-nasib5">
-        <h3>🔮 Ramalan Nasib Berdasarkan Weton (Hitungan 1–5 Primbon Jawa)</h3>
+      <!-- 1. MERAMAL NASIB BERDASARKAN WETON (7 ANGKA PERUNTUNGAN LENGKAP) -->
+      <div class="guide-box" id="sec-nasib7">
+        <h3>🔮 Meramal Nasib Berdasarkan Weton (7 Angka Peruntungan Primbon Jawa)</h3>
         <p style="color: var(--muted); margin-bottom: 12px;">
-          Meramal garis nasib, keberhasilan usaha, dan ujian hidup dari pengelompokan 35 weton menjadi 5 kategori utama: <strong>1 = Mati, 2 = Kekayaan, 3 = Kejayaan, 4 = Kesengsaraan (Prihatin), dan 5 = Keberuntungan</strong>.
+          Dalam perhitungan Primbon Jawa, terdapat <strong>7 angka peruntungan</strong> yang masing-masing mempunyai makna berbeda: <strong>1 = Mati, 2 = Kekayaan, 3 = Bertolak Belakang, 4 = Kehilangan, 5 = Kehormatan, 6 = Lancar, dan 7 = Pegat</strong>.
         </p>
 
         <div class="calc-grid">
           <div class="calc-field">
-            <label>Cek Nasib Weton (Pilih Anggota Keluarga / Semua 35 Weton)</label>
+            <label>Cek Angka Peruntungan Weton (Pilih Anggota Keluarga / Semua Weton)</label>
             <select id="nasibWetonSelect" onchange="renderNasibCheck()"></select>
           </div>
         </div>
 
         <div class="result-panel" id="nasibCheckResult" style="margin-bottom: 14px;"></div>
 
-        <h4>📖 Rincian Lengkap 5 Kategori Nasib Weton:</h4>
-        <div id="nasib5List" style="margin-top: 8px;"></div>
+        <h4>📖 Rincian Lengkap 7 Angka Peruntungan Weton:</h4>
+        <div id="nasib7List" style="margin-top: 8px;"></div>
       </div>
 
       <!-- 2. JADWAL JAM BAIK 5 PASARAN (LEGI, PAHING, PON, WAGE, KLIWON) -->
       <div class="guide-box" id="sec-jampasaran">
-        <h3>⏰ Jadwal Jam Baik 5 Pasaran (Legi, Pahing, Pon, Wage, Kliwon)</h3>
+        <h3>⏰ Jadwal Waktu & Kegiatan Baik 5 Pasaran</h3>
         <p style="color: var(--muted); margin-bottom: 10px;">
-          Sistem waktu tradisional Jawa membagi siklus harian ke dalam 5 watak waktu: <strong>Nasehet</strong> (Nasihat/Musyawarah), <strong>Rejeki</strong> (Usaha/Nafkah), <strong>Selamat</strong> (Keberuntungan/Perjalanan), <strong>Pangkalan</strong> (Halangan/Pantangan), dan <strong>Pacak Wesi</strong> (Tenaga Fisik).
+          Pasaran Jawa menggunakan lima hari pasaran untuk menentukan waktu dan kegiatan yang baik: <strong>Nasehet (Nasihat)</strong>, <strong>Rejeki (Rezeki)</strong>, <strong>Selamat (Keberuntungan)</strong>, <strong>Pangkalan (Halangan)</strong>, dan <strong>Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)</strong>.
         </p>
 
         <div id="liveJamBanner" class="result-panel" style="margin-bottom: 12px; border-left: 4px solid var(--gold);"></div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;" id="pasaranFilterBtns">
           <button class="btn btn-gold" onclick="filterPasaranJam('ALL', this)">Semua 5 Pasaran</button>
-          <button class="btn" onclick="filterPasaranJam('Legi', this)">1. Legi</button>
-          <button class="btn" onclick="filterPasaranJam('Pahing', this)">2. Pahing</button>
-          <button class="btn" onclick="filterPasaranJam('Pon', this)">3. Pon</button>
-          <button class="btn" onclick="filterPasaranJam('Wage', this)">4. Wage</button>
-          <button class="btn" onclick="filterPasaranJam('Kliwon', this)">5. Kliwon</button>
+          <button class="btn" onclick="filterPasaranJam('Legi', this)">1. Pasaran Legi</button>
+          <button class="btn" onclick="filterPasaranJam('Pahing', this)">2. Pasaran Pahing</button>
+          <button class="btn" onclick="filterPasaranJam('Pon', this)">3. Pasaran Pon</button>
+          <button class="btn" onclick="filterPasaranJam('Wage', this)">4. Pasaran Wage</button>
+          <button class="btn" onclick="filterPasaranJam('Kliwon', this)">5. Pasaran Kliwon</button>
         </div>
 
         <div id="jamPasaranList"></div>
@@ -971,104 +945,154 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
 
-    // 2. HITUNGAN NASIB WETON 1 - 5 LENGKAP (Sesuai Kitab Primbon Jawa)
-    const NASIB_5_CATEGORIES = {
+    // 2. 7 ANGKA PERUNTUNGAN WETON (Sesuai Dokumen PDF "Rahasia Orang")
+    const NASIB_7_CATEGORIES = {
       1: {
         code: 1,
-        title: '1 = MATI (Kegagalan / Jalan di Tempat — Wajib Kerja Ekstra Keras)',
+        title: '1 = Mati',
         badgeClass: 'res-bad',
-        shortLabel: '1 = Mati (Wajib Kerja Ekstra Keras & Pantang Menyerah)',
+        shortLabel: '1 = Mati (Wajib Kerja Keras & Pantang Menyerah)',
         wetons: ['Jumat Pon', 'Rabu Kliwon'],
-        desc: 'Mati bisa berarti kegagalan, mati langkah, atau mati pemikiran sehingga nasib akan sulit berubah alias jalan di tempat jika hanya mengandalkan keberuntungan. Jika pemilik weton ini ingin berhasil, tak ada cara lain selain kerja keras, disiplin tinggi, dan pantang menyerah.'
+        desc: 'Mati bisa berarti kegagalan, sehingga orang dengan weton ini akan sering mengalami kegagalan dalam hidupnya. Selain itu, mati juga bisa berarti mati langkah atau mati pemikiran yang berarti nasibnya akan sulit berubah alias jalan di tempat saja. Jika orang dengan weton ini ingin berhasil, tak ada cara lain selain kerja keras dan kerja keras.'
       },
       2: {
         code: 2,
-        title: '2 = KEKAYAAN (Keberhasilan & Kemudahan Usaha)',
+        title: '2 = Kekayaan',
         badgeClass: 'res-good',
         shortLabel: '2 = Kekayaan (Mudah Berhasil & Lancar Rezeki)',
         wetons: ['Sabtu Wage', 'Jumat Kliwon', 'Senin Pon', 'Rabu Pahing', 'Kamis Pon', 'Selasa Pon', 'Minggu Pon'],
-        desc: 'Kekayaan erat kaitannya dengan keberhasilan sehingga orang dengan weton-weton ini sering merasakan keberhasilan dan kemudahan dalam hidupnya. Setiap usaha yang ditekuni punya kemungkinan berhasil lebih besar daripada gagal. Kunci utamanya adalah senantiasa bersyukur dan tidak sombong.'
+        desc: 'Kekayaan erat kaitannya dengan keberhasilan sehingga orang dengan weton-weton ini sering merasakan keberhasilan dan kemudahan dalam hidupnya. Setiap usaha yang ditekuni atau digelutinya punya kemungkinan berhasil yang lebih besar daripada kemungkinan gagal. Senantiasa bersyukur atas kelimpahan rezeki harus selalu diingat oleh orang-orang dengan weton ini.'
       },
       3: {
         code: 3,
-        title: '3 = KEJAYAAN (Kehormatan, Derajat & Kepemimpinan)',
-        badgeClass: 'res-good',
-        shortLabel: '3 = Kejayaan (Berwibawa, Dihormati & Sukses Memimpin)',
-        wetons: ['Minggu Pahing', 'Kamis Pahing', 'Sabtu Kliwon', 'Rabu Legi', 'Kamis Wage', 'Minggu Wage', 'Senin Kliwon', 'Selasa Pahing', 'Jumat Legi', 'Sabtu Pahing'],
-        desc: 'Kejayaan melambangkan keluhuran derajat, wibawa, dan kepercayaan dari orang banyak. Pemilik weton ini berpotensi besar menduduki posisi penting, sukses dalam kepemimpinan, dan dihormati di lingkungannya apabila mampu menjaga amanah.'
+        title: '3 = Bertolak Belakang',
+        badgeClass: 'res-warn',
+        shortLabel: '3 = Bertolak Belakang (Unik; Usaha Santai Justru Sering Berhasil)',
+        wetons: ['Selasa Kliwon', 'Minggu Kliwon', 'Sabtu Legi', 'Jumat Pahing', 'Senin Kliwon', 'Kamis Kliwon'],
+        desc: 'Mereka yang punya weton di atas dikenal kontradiktif atau mempunyai pemikiran yang bertolak belakang dengan sekitarnya. Akibatnya, mereka cenderung kesulitan menjalin hubungan dengan banyak orang. Namun uniknya, usaha yang mereka geluti dengan santai atau sekadar asal-asalan justru lebih sering berhasil daripada yang dijalani dengan serius.'
       },
       4: {
         code: 4,
-        title: '4 = KESENGSARAAN / PRIHATIN (Ujian Ekonomi & Kesabaran)',
-        badgeClass: 'res-warn',
-        shortLabel: '4 = Prihatin / Ujian Rezeki (Harus Hemat & Sabar)',
-        wetons: ['Senin Wage', 'Selasa Wage', 'Selasa Legi', 'Minggu Kliwon', 'Senin Pahing', 'Rabu Wage', 'Kamis Kliwon', 'Jumat Wage', 'Sabtu Legi'],
-        desc: 'Melambangkan jalan hidup yang penuh tempaan dan ujian kesabaran, terutama dalam urusan materi atau perasaan di masa muda. Solusi primbonnya adalah hidup hemat, rajin menabung sejak dini, serta tidak mudah goyah saat diuji.'
+        title: '4 = Kehilangan',
+        badgeClass: 'res-bad',
+        shortLabel: '4 = Kehilangan (Waspada Risiko Rugi & Penipuan Usaha)',
+        wetons: ['Kamis Pahing', 'Selasa Pahing', 'Minggu Pahing', 'Senin Pahing', 'Rabu Wage'],
+        desc: 'Kehilangan berarti merugi sehingga orang dengan weton ini harus sangat berhati-hati ketika menjalankan usaha karena punya risiko kebangkrutan yang besar. Selain sering ditipu, penyebab bangkrut lantaran banyak kesialan yang dialami sehingga rezeki yang didapat mudah hilang begitu saja.'
       },
       5: {
         code: 5,
-        title: '5 = KEBERUNTUNGAN / KEBAHAGIAAN (Selalu Selamat & Mujur)',
+        title: '5 = Kehormatan',
         badgeClass: 'res-good',
-        shortLabel: '5 = Keberuntungan (Mujur, Selamat & Banyak Pertolongan)',
-        wetons: ['Minggu Legi', 'Senin Legi', 'Selasa Kliwon', 'Rabu Pon', 'Kamis Legi', 'Jumat Pahing', 'Sabtu Pon'],
-        desc: 'Keberuntungan berarti selalu mendapat jalan keluar saat terdesak, dikelilingi orang baik, dan keselamatan lahir batin. Rezekinya mengalir dari arah yang sering tidak terduga selama tetap menjaga kejujuran dan silaturahmi.'
+        shortLabel: '5 = Kehormatan (Derajat & Wibawa Tinggi, Mudah Meraih Cita-Cita)',
+        wetons: ['Rabu Legi', 'Sabtu Pon', 'Jumat Wage'],
+        desc: 'Mereka yang punya weton ini biasanya punya derajat dan wibawa yang tinggi. Karakternya membuatnya selalu dihormati dan disegani orang-orang di sekitarnya. Hal inilah yang bisa dimanfaatkan secara positif sehingga akan lebih mudah mendapatkan keinginan atau meraih apa saja yang dicita-citakan.'
+      },
+      6: {
+        code: 6,
+        title: '6 = Lancar',
+        badgeClass: 'res-good',
+        shortLabel: '6 = Lancar (Mudah Segala Urusan & Rezeki Berkecukupan)',
+        wetons: ['Kamis Wage', 'Sabtu Wage', 'Minggu Wage', 'Sabtu Kliwon', 'Jumat Legi', 'Senin Wage'],
+        desc: 'Lancar berarti mudah dalam melakukan segala hal sehingga orang dengan weton ini jarang menemui hambatan dalam menjalankan usahanya. Meski sesekali masalah tetap muncul, tapi selalu bisa diselesaikan dengan baik. Hasil usaha pun tidak selalu berlebih, tapi boleh dibilang berkecukupan.'
+      },
+      7: {
+        code: 7,
+        title: '7 = Pegat',
+        badgeClass: 'res-warn',
+        shortLabel: '7 = Pegat (Kunci Keselamatan Ada pada Pengendalian Diri & Emosi)',
+        wetons: ['Senin Legi', 'Rabu Pon', 'Kamis Legi', 'Selasa Legi', 'Minggu Legi', 'Sabtu Pahing'],
+        desc: 'Arti dari pegat yaitu pisah yang sekaligus menandakan orang dengan weton ini memiliki kemungkinan untuk mengalami kesulitan dalam mencari rezeki, meningkatkan karier, hingga persoalan jodoh (bahkan jika sudah berumah tangga kondisinya rawan tidak harmonis). Jika sudah memiliki pekerjaan, mereka biasanya mudah merasa tidak betah dan ingin keluar mencari pekerjaan lain. Satu-satunya yang bisa menyelamatkan nasib mereka adalah kemampuan mengendalikan diri dan emosi.'
       }
     };
 
     function getNasibByWeton(wetonStr) {
-      for (const key of [1, 2, 3, 4, 5]) {
-        if (NASIB_5_CATEGORIES[key].wetons.includes(wetonStr)) {
-          return NASIB_5_CATEGORIES[key];
+      const matches = [];
+      for (const key of [1, 2, 3, 4, 5, 6, 7]) {
+        if (NASIB_7_CATEGORIES[key].wetons.includes(wetonStr)) {
+          matches.push(NASIB_7_CATEGORIES[key]);
         }
       }
-      return NASIB_5_CATEGORIES[5];
+      if (matches.length > 0) return matches;
+      return [{
+        code: 0,
+        title: 'Neptu 7 (Selasa Wage — Siklus Netral / Lancar)',
+        badgeClass: 'res-good',
+        shortLabel: 'Neptu 7 (Selasa Wage — Cenderung Lancar & Berkecukupan)',
+        wetons: [wetonStr],
+        desc: 'Dalam daftar 7 angka peruntungan kitab tersebut weton Selasa Wage berada di titik pangkal neptu 7 (selaras dengan watak 6 = Lancar: sabar, tidak mencari masalah, dan rezeki berkecukupan apabila tekun).'
+      }];
     }
 
-    // 3. JADWAL JAM BAIK 5 PASARAN (Legi, Pahing, Pon, Wage, Kliwon)
-    const JAM_SLOTS_DEF = [
-      { start: '06:00', end: '08:23', startMin: 360, endMin: 503 },
-      { start: '08:24', end: '10:47', startMin: 504, endMin: 647 },
-      { start: '10:48', end: '13:11', startMin: 648, endMin: 791 },
-      { start: '13:12', end: '15:35', startMin: 792, endMin: 935 },
-      { start: '15:36', end: '17:59', startMin: 936, endMin: 1079 }
-    ];
+    // 3. JADWAL WAKTU & KEGIATAN BAIK 5 PASARAN (Sesuai Dokumen PDF "Jadwal Pasaran")
+    const PASARAN_SCHEDULES = {
+      Legi: [
+        { start: '06:00', end: '08:23', startMin: 360, endMin: 503, name: 'Nasehet (Nasihat)', type: 'good' },
+        { start: '08:24', end: '10:47', startMin: 504, endMin: 647, name: 'Rejeki (Rezeki)', type: 'best' },
+        { start: '10:48', end: '13:11', startMin: 648, endMin: 791, name: 'Selamat (Keberuntungan)', type: 'best' },
+        { start: '13:12', end: '15:35', startMin: 792, endMin: 935, name: 'Pangkalan (Halangan)', type: 'bad' },
+        { start: '15:36', end: '17:59', startMin: 936, endMin: 1079, name: 'Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)', type: 'neutral' }
+      ],
+      Pahing: [
+        { start: '06:00', end: '08:23', startMin: 360, endMin: 503, name: 'Rejeki (Rezeki)', type: 'best' },
+        { start: '08:24', end: '10:47', startMin: 504, endMin: 647, name: 'Selamat (Keberuntungan)', type: 'best' },
+        { start: '10:48', end: '13:11', startMin: 648, endMin: 791, name: 'Pangkalan (Halangan)', type: 'bad' },
+        { start: '13:12', end: '15:35', startMin: 792, endMin: 935, name: 'Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)', type: 'neutral' },
+        { start: '15:36', end: '17:59', startMin: 936, endMin: 1079, name: 'Nasehet (Nasihat)', type: 'good' }
+      ],
+      Pon: [
+        { start: '06:00', end: '08:23', startMin: 360, endMin: 503, name: 'Selamat (Keberuntungan)', type: 'best' },
+        { start: '08:24', end: '10:47', startMin: 504, endMin: 647, name: 'Pangkalan (Halangan)', type: 'bad' },
+        { start: '10:48', end: '13:11', startMin: 648, endMin: 791, name: 'Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)', type: 'neutral' },
+        { start: '13:12', end: '15:35', startMin: 792, endMin: 935, name: 'Nasehet (Nasihat)', type: 'good' },
+        { start: '15:36', end: '17:59', startMin: 936, endMin: 1079, name: 'Rejeki (Rezeki)', type: 'best' }
+      ],
+      Wage: [
+        { start: '06:00', end: '08:23', startMin: 360, endMin: 503, name: 'Pangkalan (Halangan)', type: 'bad' },
+        { start: '08:24', end: '10:47', startMin: 504, endMin: 647, name: 'Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)', type: 'neutral' },
+        { start: '10:48', end: '13:11', startMin: 648, endMin: 791, name: 'Nasehet (Nasihat)', type: 'good' },
+        { start: '13:12', end: '15:35', startMin: 792, endMin: 935, name: 'Selamat (Keberuntungan)', type: 'best' }
+      ],
+      Kliwon: [
+        { start: '06:00', end: '08:23', startMin: 360, endMin: 503, name: 'Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)', type: 'neutral' },
+        { start: '08:24', end: '10:47', startMin: 504, endMin: 647, name: 'Nasehet (Nasihat)', type: 'good' },
+        { start: '10:48', end: '13:11', startMin: 648, endMin: 791, name: 'Rejeki (Rezeki)', type: 'best' },
+        { start: '13:12', end: '15:35', startMin: 792, endMin: 935, name: 'Selamat (Keberuntungan)', type: 'best' },
+        { start: '15:36', end: '17:59', startMin: 936, endMin: 1079, name: 'Pangkalan (Halangan)', type: 'bad' }
+      ]
+    };
 
-    const WATAK_JAM = [
-      { name: 'Nasehet (Nasihat)', type: 'good', desc: 'Baik untuk musyawarah keluarga, belajar, meminta petuah, dan menyusun rencana.' },
-      { name: 'Rejeki (Rezeki)', type: 'best', desc: 'Waktu paling mujur untuk berdagang, membuka usaha, mencari nafkah, atau menagih janji.' },
-      { name: 'Selamat (Keberuntungan)', type: 'best', desc: 'Waktu aman dan penuh keberuntungan untuk perjalanan jauh, akad, atau hajatan penting.' },
-      { name: 'Pangkalan (Halangan)', type: 'bad', desc: 'Waktu pantangan/waspada; hindari perjalanan berisiko, pertengkaran, atau keputusan tergesa.' },
-      { name: 'Pacak Wesi (Tenaga Fisik)', type: 'neutral', desc: 'Cocok untuk pekerjaan yang membutuhkan tenaga fisik, olahraga, atau perbaikan alat/rumah.' }
-    ];
-
-    // Offset urutan per pasaran: Legi(0), Pahing(1), Pon(2), Wage(3), Kliwon(4)
-    const PASARAN_JAM_OFFSET = { Legi: 0, Pahing: 1, Pon: 2, Wage: 3, Kliwon: 4 };
+    const WATAK_JAM_DESC = {
+      'Nasehet (Nasihat)': 'Baik untuk musyawarah keluarga, belajar, meminta petuah, dan menyusun rencana.',
+      'Rejeki (Rezeki)': 'Waktu paling mujur untuk berdagang, membuka usaha, mencari nafkah, atau menagih janji.',
+      'Selamat (Keberuntungan)': 'Waktu aman dan penuh keberuntungan untuk perjalanan jauh, akad, atau hajatan penting.',
+      'Pangkalan (Halangan)': 'Waktu pantangan/waspada; hindari perjalanan berisiko, pertengkaran, atau keputusan tergesa.',
+      'Pacak Wesi (Pekerjaan yang membutuhkan tenaga fisik)': 'Cocok untuk pekerjaan fisik, perbaikan alat/rumah, atau aktivitas yang menguras tenaga.'
+    };
 
     function getScheduleForPasaran(pasaranName) {
-      const offset = PASARAN_JAM_OFFSET[pasaranName] ?? 0;
-      return JAM_SLOTS_DEF.map((slot, idx) => {
-        const watak = WATAK_JAM[(idx + offset) % 5];
-        return { ...slot, ...watak };
-      });
+      return PASARAN_SCHEDULES[pasaranName] || PASARAN_SCHEDULES.Legi;
     }
 
     function getCurrentJamStatus(pasaranName, dateObj) {
       const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
       const schedule = getScheduleForPasaran(pasaranName);
-      // Cek rentang utama 06:00 - 17:59
       for (const s of schedule) {
         if (mins >= s.startMin && mins <= s.endMin) {
-          return { activeSlot: s, isDaytime: true };
+          return {
+            activeSlot: s,
+            desc: WATAK_JAM_DESC[s.name] || ''
+          };
         }
       }
-      // Siklus malam (18:00 - 05:59) berputar dengan durasi yang sama (144 menit)
-      const nightMins = mins >= 1080 ? mins - 1080 : mins + 360;
-      const nightIdx = Math.floor(nightMins / 144) % 5;
-      const offset = PASARAN_JAM_OFFSET[pasaranName] ?? 0;
-      const watakMalam = WATAK_JAM[(nightIdx + offset) % 5];
+      if (pasaranName === 'Wage' && mins >= 936 && mins <= 1079) {
+        return {
+          activeSlot: { start: '15:36', end: '17:59', name: 'Rejeki (Lanjutan Siklus Sore)' },
+          desc: WATAK_JAM_DESC['Rejeki (Rezeki)']
+        };
+      }
       return {
-        activeSlot: { start: '18:00', end: '05:59', ...watakMalam },
-        isDaytime: false
+        activeSlot: { start: '18:00', end: '05:59', name: 'Waktu Istirahat & Tirakat Malam' },
+        desc: 'Di luar rentang jam utama 06:00–17:59; baik untuk istirahat, berdoa, dan refleksi diri.'
       };
     }
 
@@ -1175,7 +1199,7 @@
       m.wasPitu = naas.wasPitu;
       m.wasGede = naas.wasGede;
       m.traits = WETON_TRAITS[m.weton];
-      m.nasib = getNasibByWeton(m.weton);
+      m.nasibList = getNasibByWeton(m.weton);
     });
 
     const now = new Date();
@@ -1222,7 +1246,7 @@
 
       document.getElementById('todayAlerts').innerHTML = `
         <div class="status-box jam">
-          <div class="status-title" style="color: #fde047;">⏰ Jam Pasaran ${todayW.pasaran} (${hh}:${mm})</div>
+          <div class="status-title" style="color: #fde047;">⏰ Pasaran ${todayW.pasaran} (${hh}:${mm})</div>
           <div><strong>${jamStatus.activeSlot.name}</strong> <span style="color:var(--muted); font-size:0.76rem;">(${jamStatus.activeSlot.start}–${jamStatus.activeSlot.end})</span></div>
         </div>
         <div class="status-box puasa">
@@ -1348,8 +1372,8 @@
           </div>
 
           <div class="detail-card" style="border-left: 3px solid var(--gold);">
-            <strong style="color: #fde047; display:block; margin-bottom:4px;">⏰ Jam Baik Pasaran ${w.pasaran}:</strong>
-            ${jamPasaran.map(s => `<div style="font-size:0.78rem; margin-bottom:2px;">• <strong>${s.start}–${s.end}:</strong> ${s.name}</div>`).join('')}
+            <strong style="color: #fde047; display:block; margin-bottom:4px;">⏰ Jadwal Pasaran ${w.pasaran}:</strong>
+            ${jamPasaran.map(s => `<div style="font-size:0.78rem; margin-bottom:2px;">• <strong>${s.start} - ${s.end}:</strong> ${s.name}</div>`).join('')}
           </div>
         </div>
       `;
@@ -1365,7 +1389,7 @@
         m.alias.toLowerCase().includes(query) ||
         m.weton.toLowerCase().includes(query) ||
         m.traits.pantangan.toLowerCase().includes(query) ||
-        m.nasib.title.toLowerCase().includes(query)
+        m.nasibList.some(n => n.title.toLowerCase().includes(query) || n.desc.toLowerCase().includes(query))
       );
 
       filtered.forEach(m => {
@@ -1375,6 +1399,8 @@
           : nextF.daysLeft === 1
             ? `Besok (${nextF.label})`
             : `${nextF.daysLeft} hari lagi (${nextF.label})`;
+
+        const nasibHTML = m.nasibList.map(n => `<div><b>${n.shortLabel}</b> — ${n.desc}</div>`).join('<hr style="border:0; border-top:1px solid rgba(56,189,248,0.25); margin:6px 0;" />');
 
         const card = document.createElement('div');
         card.className = 'member-card';
@@ -1395,8 +1421,8 @@
 
             <div class="trait-row" style="margin-top: 10px;">
               <div class="trait-item trait-nasib">
-                <strong>🔮 Ramalan Nasib Weton (Hitungan 1–5):</strong>
-                <span><b>${m.nasib.shortLabel}</b> — ${m.nasib.desc}</span>
+                <strong>🔮 Ramalan Nasib Weton (7 Angka Peruntungan):</strong>
+                <span>${nasibHTML}</span>
               </div>
               <div class="trait-item trait-plus">
                 <strong>✅ Kelebihan:</strong>
@@ -1455,7 +1481,7 @@
     }
 
     // ==========================================
-    // 6. LOGIKA NASIB 1-5 & JADWAL JAM PASARAN
+    // 6. LOGIKA 7 ANGKA PERUNTUNGAN & JADWAL 5 PASARAN
     // ==========================================
     function initNasibAndJam() {
       const sel = document.getElementById('nasibWetonSelect');
@@ -1484,31 +1510,35 @@
       sel.appendChild(grpAll);
 
       renderNasibCheck();
-      renderNasib5List();
+      renderNasib7List();
       renderJamPasaran('ALL');
     }
 
     function renderNasibCheck() {
       const [wetonStr, labelName] = document.getElementById('nasibWetonSelect').value.split('|');
-      const cat = getNasibByWeton(wetonStr);
+      const cats = getNasibByWeton(wetonStr);
       document.getElementById('nasibCheckResult').innerHTML = `
         <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">
-          Hasil Ramalan Nasib untuk <strong>${labelName}</strong> (${wetonStr}):
+          Hasil Meramal Nasib untuk <strong>${labelName}</strong> (${wetonStr}):
         </div>
-        <div class="result-badge ${cat.badgeClass}">${cat.title}</div>
-        <p style="font-size: 0.84rem; color: #e2e8f0;">${cat.desc}</p>
+        ${cats.map(cat => `
+          <div style="margin-bottom: 8px;">
+            <div class="result-badge ${cat.badgeClass}">${cat.title}</div>
+            <p style="font-size: 0.84rem; color: #e2e8f0;">${cat.desc}</p>
+          </div>
+        `).join('')}
       `;
     }
 
-    function renderNasib5List() {
-      const box = document.getElementById('nasib5List');
-      box.innerHTML = [1, 2, 3, 4, 5].map(k => {
-        const c = NASIB_5_CATEGORIES[k];
+    function renderNasib7List() {
+      const box = document.getElementById('nasib7List');
+      box.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(k => {
+        const c = NASIB_7_CATEGORIES[k];
         return `
           <div class="rule-item">
             <div class="result-badge ${c.badgeClass}">${c.title}</div>
-            <div style="font-size: 0.8rem; color: #fde047; margin-bottom: 5px;">
-              <strong>Daftar Weton:</strong> ${c.wetons.join(', ')}
+            <div style="font-size: 0.81rem; color: #fde047; margin-bottom: 5px;">
+              <strong>Weton:</strong> ${c.wetons.join(', ')}
             </div>
             <p style="font-size: 0.83rem; color: #cbd5e1;">${c.desc}</p>
           </div>
@@ -1516,9 +1546,7 @@
       }).join('');
     }
 
-    let currentJamFilter = 'ALL';
     function filterPasaranJam(pasaranFilter, btn) {
-      currentJamFilter = pasaranFilter;
       document.querySelectorAll('#pasaranFilterBtns .btn').forEach(b => b.classList.remove('btn-gold'));
       if (btn) btn.classList.add('btn-gold');
       renderJamPasaran(pasaranFilter);
@@ -1535,16 +1563,16 @@
           ⚡ STATUS WAKTU SAAT INI (${todayW.weton} — Pukul ${hh}:${mm})
         </div>
         <div style="font-size: 0.98rem; font-weight: 700; margin: 3px 0; color: #fef08a;">
-          ${jamStatus.activeSlot.name} (${jamStatus.activeSlot.start} – ${jamStatus.activeSlot.end})
+          ${jamStatus.activeSlot.name} (${jamStatus.activeSlot.start} - ${jamStatus.activeSlot.end})
         </div>
-        <div style="font-size: 0.82rem; color: #cbd5e1;">${jamStatus.activeSlot.desc}</div>
+        <div style="font-size: 0.82rem; color: #cbd5e1;">${jamStatus.desc}</div>
       `;
 
       const targetList = filterPasaran === 'ALL' ? PASARAN : [filterPasaran];
       const container = document.getElementById('jamPasaranList');
       const mins = now.getHours() * 60 + now.getMinutes();
 
-      container.innerHTML = targetList.map((pName, idx) => {
+      container.innerHTML = targetList.map(pName => {
         const isTodayPasaran = pName === todayW.pasaran;
         const slots = getScheduleForPasaran(pName);
         const pasaranNumber = PASARAN.indexOf(pName) + 1;
@@ -1565,8 +1593,8 @@
               };
               return `
                 <div class="slot-row ${isNowSlot ? 'now-slot' : ''}">
-                  <span><strong>${s.start} – ${s.end}</strong></span>
-                  <span style="color: ${colorMap[s.type]}; font-weight: 600;">${s.name} ${isNowSlot ? '◀ SEKARANG' : ''}</span>
+                  <span><strong>${s.start} - ${s.end}</strong></span>
+                  <span style="color: ${colorMap[s.type]}; font-weight: 600; text-align:right;">${s.name} ${isNowSlot ? '◀ SEKARANG' : ''}</span>
                 </div>
               `;
             }).join('')}
@@ -1673,7 +1701,7 @@
 
       document.getElementById('jodohResult').innerHTML = `
         <div style="font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;">
-          <strong>${name1}</strong> (${d1} ${p1}: ${n1}) + <strong>${d2} ${p2}</strong> (${n2}) = <strong>Total Neptu ${total}</strong>
+          <strong>${name1}</strong> (${d1} ${p1}: ${n1}) + <strong>${name2}</strong> (${n2}) = <strong>Total Neptu ${total}</strong>
         </div>
         <div class="result-badge ${h8.type}">Hasil Utama (÷ 8): ${h8.name} (Sisa ${mod8})</div>
         <p style="font-size: 0.84rem; color: #e2e8f0; margin-bottom: 8px;">${h8.desc}</p>
@@ -1771,7 +1799,8 @@
     function copySingleReminder(id) {
       const m = FAMILY.find(x => x.id === id);
       const nextF = getNextPuasaDate(m.weton);
-      const text = `🌙 *Pengingat Puasa Weton*\nNama: *${m.name}*\nWeton: *${m.weton}* (Neptu ${m.neptu})\nRamalan Nasib: *${m.nasib.shortLabel}*\nJadwal Puasa Berikutnya: *${nextF.label}* (${nextF.daysLeft === 0 ? 'Hari Ini' : nextF.daysLeft + ' hari lagi'})\nPantangan Weton: _${m.traits.pantangan}_\n4 Hari Naas: *${m.wasTelu}*, *${m.wasGede}*, *${m.wasLima}*, *${m.wasPitu}*`;
+      const nasibText = m.nasibList.map(n => n.shortLabel).join(' & ');
+      const text = `🌙 *Pengingat Puasa Weton*\nNama: *${m.name}*\nWeton: *${m.weton}* (Neptu ${m.neptu})\nAngka Peruntungan: *${nasibText}*\nJadwal Puasa Berikutnya: *${nextF.label}* (${nextF.daysLeft === 0 ? 'Hari Ini' : nextF.daysLeft + ' hari lagi'})\nPantangan Weton: _${m.traits.pantangan}_\n4 Hari Naas: *${m.wasTelu}*, *${m.wasGede}*, *${m.wasLima}*, *${m.wasPitu}*`;
       navigator.clipboard.writeText(text);
       alert(`Pengingat puasa weton untuk ${m.name} berhasil disalin!`);
     }
@@ -1832,4 +1861,4 @@
     initSecretCalculators();
   </script>
 </body>
-            </html>
+                                                                                                         </html>
